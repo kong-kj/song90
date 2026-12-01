@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>90년대 남자노래</title>
+<style>
+body{margin:0;padding:16px;font-family:sans-serif;background:#14161c;color:#eee}
+h1{font-size:22px;margin:0 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+button,a.btn{border:0;border-radius:20px;padding:10px 14px;background:#2b2f3a;color:#eee;font-size:14px;text-decoration:none;display:inline-block}
+button.on{background:#ffb84d;color:#111}
+li{list-style:none;background:#1e212a;border-radius:12px;padding:12px;margin-bottom:10px}
+ul{padding:0;margin:0}
+.who,.info,footer{color:#aab;font-size:13px}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.info{margin-top:6px}.info a,footer a{color:#8cc8ff}
+</style>
+</head>
+<body>
+<h1>🎤 90년대 남자노래 <small>v3</small></h1>
+<nav id="tabs"></nav>
+<ul id="list"></ul>
+<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.</footer>
+<script>
+// [제목, 가수, 분류, 검색 결과에서 인정할 가수 표기]
+const SONGS=[
+["오늘 같은 밤이면","박정운","발라드",["박정운","park jung woon","park jeong woon"]],
+["내가 아는 한가지","이덕진","록",["이덕진","lee duk jin","lee deok jin"]],
+["내 눈물 모아","서지원","발라드",["서지원","seo ji won"]],
+["왜 하늘은","이지훈","발라드",["이지훈","lee ji hoon","lee ji hun"]],
+["그 아픔까지 사랑한거야","조정현","발라드",["조정현","jo jung hyun","cho jung hyun"]],
+["천일동안","이승환","발라드",["이승환","lee seung hwan"]],
+["그녀를 만나는 곳 100m 전","이상우","리듬",["이상우","lee sang woo"]],
+["너에게","서태지와 아이들","리듬",["서태지","seo taiji","seotaiji"]],
+["날아라 병아리","넥스트","록",["넥스트","n.ex.t","next"]],
+["사랑일뿐야","김민우","발라드",["김민우","kim min woo"]],
+["이별의 그늘","윤상","발라드",["윤상","yoon sang","yun sang"]],
+["한 사람을 위한 마음","이오공감","발라드",["이오공감","이승환","오태호","lee seung hwan"]],
+["서시","신성우","록",["신성우","shin sung woo","shin seong woo"]],
+["슬픈 언약식","김정민","록",["김정민","kim jung min","kim jeong min"]],
+["모두 잠든 후에","김원준","리듬",["김원준","kim won jun","kim won joon"]],
+["오직 하나뿐인 그대","심신","리듬",["심신","shim shin","sim sin"]],
+["꿈","이현우","리듬",["이현우","lee hyun woo"]],
+["기억의 습작","전람회","발라드",["전람회","김동률","exhibition","kim dong ryul"]],
+["취중진담","전람회","발라드",["전람회","김동률","exhibition","kim dong ryul"]],
+["거위의 꿈","카니발","발라드",["카니발","carnival"]],
+["달팽이","패닉","발라드",["패닉","panic"]],
+["인형의 꿈","일기예보","발라드",["일기예보"]],
+["미소 속에 비친 그대","신승훈","발라드",["신승훈","shin seung hun","shin seung hoon"]],
+["사랑했지만","김광석","발라드",["김광석","kim kwang seok"]],
+["오래전 그날","윤종신","발라드",["윤종신","yoon jong shin"]],
+["그때 또 다시","임창정","발라드",["임창정","lim chang jung","im chang jung"]],
+["To Heaven","조성모","발라드",["조성모","jo sung mo","cho sung mo"]],
+["멀어져간 사람아","박상민","발라드",["박상민","park sang min"]],
+["해줄 수 없는 일","박효신","발라드",["박효신","park hyo shin"]],
+["준비 없는 이별","녹색지대","발라드",["녹색지대","green area"]],
+["나를 슬프게 하는 사람들","김경호","록",["김경호","kim kyung ho"]],
+["아름다운 구속","김종서","록",["김종서","kim jong seo"]],
+["Lonely Night","부활","록",["부활","boohwal","buhwal"]],
+["오늘도 난","이승철","리듬",["이승철","lee seung chul","lee seung cheol"]],
+["잘못된 만남","김건모","리듬",["김건모","kim gun mo","kim gun mo"]],
+["여름 안에서","듀스","리듬",["듀스","deux"]],
+["아주 오래된 연인들","015B","리듬",["015B","공일오비"]]
+];
+const TABS=["전체","발라드","록","리듬","찜"];
+let tab="전체",favs=[],audio=new Audio(),playing=null,timer=null,req=0;
+try{const v=JSON.parse(localStorage.getItem("favs"));if(Array.isArray(v))favs=v}catch(e){}
+const key=s=>s[1]+"|"+s[0];
+const norm=t=>String(t||"").toLowerCase().replace(/[^0-9a-z가-힣]/g,"");
+
+// iTunes 검색 (JSONP 방식)
+function search(term,country){return new Promise((ok,no)=>{
+ const cb="it"+Date.now()+"_"+(++req),el=document.createElement("script");
+ const done=()=>{clearTimeout(t);el.remove();window[cb]=()=>{}};
+ const t=setTimeout(()=>{done();no()},8000);
+ window[cb]=d=>{done();ok(d.results||[])};
+ el.onerror=()=>{done();no()};
+ el.src="https://itunes.apple.com/search?country="+country+"&media=music&entity=song&limit=50&term="+encodeURIComponent(term)+"&callback="+cb;
+ document.body.appendChild(el);
+})}
+
+// 자동 선택에 실패해도 후보를 보여줄 수 있게 여러 검색어로 시도
+async function lookup(s){
+ const seen={},all=[];let ok=0;
+ for(const [term,country] of [[s[1]+" "+s[0],"KR"],[s[0],"KR"],[s[1],"KR"],[s[0]+" "+s[3][1],"US"]]){
+  let rs;try{rs=await search(term,country);ok++}catch(e){continue}
+  for(const r of rs)if(r.previewUrl&&!seen[r.trackId]){seen[r.trackId]=1;all.push(r)}
+  const t=pick(all,s);if(t)return {track:t,all};
+ }
+ if(!ok)throw new Error("net");
+ return {track:null,all};
+}
+// 제목이나 가수가 비슷한 순서로 후보 5개
+function candidates(all,s){
+ const title=norm(s[0]),names=s[3].map(norm);
+ const score=r=>(norm(r.trackName).includes(title)?2:0)+(names.some(x=>norm(r.artistName).includes(x))?1:0);
+ return all.filter(r=>score(r)>0).sort((a,b)=>score(b)-score(a)).slice(0,5);
+}
+// 제목과 가수가 모두 맞는 결과만 선택
+function pick(rs,s){
+ const names=s[3].map(norm),title=norm(s[0]);
+ return rs.find(r=>{
+  const n=norm(r.trackName),a=norm(r.artistName);
+  const sameTitle=title.length<2?n===title:n.startsWith(title);
+  return r.previewUrl&&sameTitle&&names.some(x=>a.includes(x))&&!/inst|karaoke|mr\b|반주/i.test(r.trackName);
+ });
+}
+function stop(){
+ clearTimeout(timer);audio.pause();
+ if(playing){playing.textContent=playing.dataset.label;playing.classList.remove("on")}
+ playing=null;
+}
+function play(btn,info,track){
+ audio.src=track.previewUrl;playing=btn;btn.dataset.label=btn.textContent;btn.textContent="■ 정지";btn.classList.add("on");
+ audio.onplaying=()=>{clearTimeout(timer);timer=setTimeout(stop,10000)};
+ audio.onended=stop;
+ audio.play().catch(()=>{if(playing===btn){stop();info.textContent="준비됐어요. 한 번 더 눌러 주세요."}});
+}
+const found={};
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function card(s){
+ const li=el("li"),act=el("div","","act"),info=el("div","","info");
+ li.append(el("b",s[0]),el("div",s[1]+" · "+s[2],"who"),act,info);
+ const p=el("button","▶ 10초 듣기");
+ const show=t=>{
+  info.textContent="재생 음원: "+t.artistName+" - "+t.trackName+" ";
+  if(t.trackViewUrl){const a=el("a","Apple Music에서 보기");a.href=t.trackViewUrl;a.target="_blank";a.rel="noopener";info.append(a)}
+ };
+ p.onclick=async()=>{
+  if(playing===p){stop();return}
+  stop();
+  const k=key(s);
+  if(found[k]){show(found[k]);play(p,info,found[k]);return}
+  info.textContent="찾는 중…";p.disabled=true;
+  try{
+   const {track:t,all}=await lookup(s);
+   if(!li.isConnected)return;
+   if(t){found[k]=t;show(t);stop();play(p,info,t)}
+   else{
+    const c=candidates(all,s);
+    info.textContent=c.length?"자동으로 못 골랐어요. 아래에서 맞는 곡을 눌러 보세요.":"비슷한 곡이 없어요 (검색된 음원 "+all.length+"개). YouTube로 들어보세요.";
+    for(const r of c){
+     const b=el("button","▶ "+r.artistName+" - "+r.trackName);b.style.cssText="display:block;margin-top:6px;text-align:left";
+     const note=el("div");
+     b.onclick=()=>{
+      if(playing===b){stop();return}
+      stop();play(b,note,r);
+     };
+     info.append(b,note);
+    }
+   }
+  }catch(e){info.textContent="연결에 실패했어요. 다시 누르거나 YouTube를 이용하세요."}
+  p.disabled=false;
+ };
+ const y=el("a","YouTube","btn");
+ y.href="https://www.youtube.com/results?search_query="+encodeURIComponent(s[1]+" "+s[0]);y.target="_blank";y.rel="noopener";y.onclick=stop;
+ const f=el("button",favs.includes(key(s))?"★ 찜됨":"☆ 찜");
+ f.onclick=()=>{
+  const k=key(s);favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];
+  try{localStorage.setItem("favs",JSON.stringify(favs))}catch(e){}
+  if(tab==="찜")render();else f.textContent=favs.includes(k)?"★ 찜됨":"☆ 찜";
+ };
+ act.append(p,y,f);return li;
+}
+function render(){
+ stop();
+ document.getElementById("tabs").replaceChildren(...TABS.map(t=>{const b=el("button",t,t===tab?"on":"");b.onclick=()=>{tab=t;render()};return b}));
+ const rows=SONGS.filter(s=>tab==="전체"||(tab==="찜"?favs.includes(key(s)):s[2]===tab));
+ document.getElementById("list").replaceChildren(...(rows.length?rows.map(card):[el("li","아직 찜한 곡이 없어요.")]));
+}
+render();
+</script>
+</body>
+</html>

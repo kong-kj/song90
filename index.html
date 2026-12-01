@@ -15,11 +15,14 @@ ul{padding:0;margin:0}
 .who,.info,footer{color:#aab;font-size:13px}
 .act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .info{margin-top:6px}.info a,footer a{color:#8cc8ff}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+li.sung{opacity:.55}
 </style>
 </head>
 <body>
-<h1>🎤 90년대 남자노래 <small>v4</small></h1>
+<h1>🎤 90년대 남자노래 <small>v5</small></h1>
 <nav id="tabs"></nav>
+<div class="bar"><b id="count"></b> <button id="reset">체크 초기화</button></div>
 <ul id="list"></ul>
 <footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.</footer>
 <script>
@@ -90,10 +93,14 @@ const SONGS=[
 ["캔디","H.O.T.","리듬",["H.O.T.","에이치오티"]],
 ["커플","젝스키스","리듬",["젝스키스","sechskies","sechs kies"]]
 ];
-const TABS=["전체","발라드","록","리듬","찜"];
+const TABS=["전체","안 부른 곡","발라드","록","리듬","찜"];
 let tab="전체",favs=[],audio=new Audio(),playing=null,timer=null,req=0;
 try{const v=JSON.parse(localStorage.getItem("favs"));if(Array.isArray(v))favs=v}catch(e){}
 const key=s=>s[1]+"|"+s[0];
+let sung=[];
+try{const v=JSON.parse(localStorage.getItem("sung"));if(Array.isArray(v))sung=v.filter(k=>SONGS.some(s=>key(s)===k))}catch(e){}
+function saveSung(){try{localStorage.setItem("sung",JSON.stringify(sung))}catch(e){}}
+function progress(){document.getElementById("count").textContent="부른 곡 "+sung.length+" / "+SONGS.length}
 const norm=t=>String(t||"").toLowerCase().replace(/[^0-9a-z가-힣]/g,"");
 
 // iTunes 검색 (JSONP 방식)
@@ -188,14 +195,28 @@ function card(s){
   try{localStorage.setItem("favs",JSON.stringify(favs))}catch(e){}
   if(tab==="찜")render();else f.textContent=favs.includes(k)?"★ 찜됨":"☆ 찜";
  };
- act.append(p,y,f);return li;
+ const c=el("button");
+ const mark=()=>{const on=sung.includes(key(s));c.textContent=on?"✅ 불렀음":"⬜ 불렀어요";c.classList.toggle("on",on);li.classList.toggle("sung",on)};
+ c.onclick=()=>{
+  const k=key(s);sung=sung.includes(k)?sung.filter(x=>x!==k):[...sung,k];
+  saveSung();mark();progress();
+  if(sung.length===SONGS.length){
+   setTimeout(()=>{alert("🎉 "+SONGS.length+"곡을 다 불렀어요! 처음부터 다시 시작해요.");sung=[];saveSung();render()},100);
+  }else if(tab==="안 부른 곡")render();
+ };
+ mark();
+ act.append(p,y,f,c);return li;
 }
 function render(){
  stop();
  document.getElementById("tabs").replaceChildren(...TABS.map(t=>{const b=el("button",t,t===tab?"on":"");b.onclick=()=>{tab=t;render()};return b}));
- const rows=SONGS.filter(s=>tab==="전체"||(tab==="찜"?favs.includes(key(s)):s[2]===tab));
- document.getElementById("list").replaceChildren(...(rows.length?rows.map(card):[el("li","아직 찜한 곡이 없어요.")]));
+ progress();
+ const rows=SONGS.filter(s=>tab==="전체"||(tab==="안 부른 곡"?!sung.includes(key(s)):false)||(tab==="찜"?favs.includes(key(s)):s[2]===tab));
+ document.getElementById("list").replaceChildren(...(rows.length?rows.map(card):[el("li",tab==="찜"?"아직 찜한 곡이 없어요.":"해당하는 곡이 없어요.")]));
 }
+document.getElementById("reset").onclick=()=>{
+ if(confirm("부른 곡 체크를 모두 지울까요? (찜 목록은 남아요)")){sung=[];saveSung();render()}
+};
 render();
 </script>
 </body>

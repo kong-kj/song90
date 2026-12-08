@@ -74,7 +74,7 @@ footer{padding:0 16px 48px;color:var(--dim);font-size:12px;line-height:1.6}
 <div class="find"><input id="q" type="search" placeholder="가수나 제목 검색" autocomplete="off"><button id="shuffle">🔀 섞기</button><button id="unshuffle" hidden>원래대로</button></div>
 </div>
 <ul id="list"></ul>
-<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v14</footer>
+<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v15</footer>
 <script>
 // [제목, 가수, 분류, 검색 결과에서 인정할 가수 표기]
 const SONGS=[
@@ -384,7 +384,13 @@ const SONGS=[
 ["그저 바라볼 뿐","빛과 소금","발라드",["빛과 소금","light and salt"]],
 ["샴푸의 요정","빛과 소금","리듬",["빛과 소금","light and salt"]],
 ["달리기","윤상","리듬",["윤상","yoon sang","yun sang"]],
-["문을 여세요","정재욱","발라드",["정재욱","jung jae wook"]]
+["문을 여세요","정재욱","발라드",["정재욱","jung jae wook"]],
+["사랑보다 깊은 상처","임재범","발라드",["임재범","lim jae beum","yim jae beum","im jae bum"]],
+["너를 위해","임재범","록",["임재범","lim jae beum","yim jae beum","im jae bum"]],
+["너를 향한 마음","이승환","발라드",["이승환","lee seung hwan"]],
+["친구와 연인","015B","발라드",["015B","공일오비"]],
+["혼자만의 사랑","김건모","발라드",["김건모","kim gun mo"]],
+["너를 처음 만난 그때","박준하","발라드",["박준하","park jun ha","park joon ha"]]
 ];
 const TABS=["전체","안 부른 곡","발라드","록","리듬","찜"];
 let tab="전체",favs=[],audio=new Audio(),playing=null,timer=null,req=0;

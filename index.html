@@ -52,6 +52,7 @@ li.playing .t::after{animation:wipe 10s linear forwards}
 .who{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:2px;color:#d4daf7;font-size:13px}
 .g{padding:0 8px;border:1px solid currentColor;border-radius:999px;font-size:12px}
 .ballad .g{color:var(--ballad)}.rock .g{color:var(--rock)}.groove .g{color:var(--groove)}
+.g.f{color:#ffb3d1}
 .act{grid-area:act;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .act a.btn,.act button{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:none;color:#e6eaff;font-size:13px;text-decoration:none}
 .act button.on{background:var(--groove);border-color:var(--groove);color:var(--ink);font-weight:700}
@@ -74,7 +75,7 @@ footer{padding:0 16px 48px;color:var(--dim);font-size:12px;line-height:1.6}
 <div class="find"><input id="q" type="search" placeholder="가수나 제목 검색" autocomplete="off"><button id="shuffle">🔀 섞기</button><button id="unshuffle" hidden>원래대로</button></div>
 </div>
 <ul id="list"></ul>
-<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v16</footer>
+<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v17</footer>
 <script>
 // [제목, 가수, 분류, 검색 결과에서 인정할 가수 표기]
 const SONGS=[
@@ -437,9 +438,79 @@ const SONGS=[
 ["허니","박진영","리듬",["박진영","j.y. park"]],
 ["엘리베이터","박진영","리듬",["박진영","j.y. park"]],
 ["나와 같다면","김장훈","발라드",["김장훈","kim jang hoon"]],
-["또 한번 사랑은 가고","이기찬","발라드",["이기찬","lee ki chan"]]
+["또 한번 사랑은 가고","이기찬","발라드",["이기찬","lee ki chan"]],
+["바람이 분다","이소라","발라드",["이소라","lee sora"],1],
+["제발","이소라","발라드",["이소라","lee sora"],1],
+["난 행복해","이소라","발라드",["이소라","lee sora"],1],
+["애인 있어요","이은미","발라드",["이은미","lee eun mi"],1],
+["헤어지는 중입니다","이은미","발라드",["이은미","lee eun mi"],1],
+["기억 속으로","이은미","발라드",["이은미","lee eun mi"],1],
+["1994년 어느 늦은 밤","장혜진","발라드",["장혜진","jang hye jin"],1],
+["꿈속에서","장혜진","발라드",["장혜진","jang hye jin"],1],
+["어느 하루","장필순","발라드",["장필순","jang pil soon"],1],
+["누구 없소","한영애","발라드",["한영애","han young ae"],1],
+["조율","한영애","발라드",["한영애","han young ae"],1],
+["그녀와의 이별","김현정","발라드",["김현정","kim hyun jung"],1],
+["멍","김현정","발라드",["김현정","kim hyun jung"],1],
+["삐에로는 우릴 보고 웃지","김완선","리듬",["김완선","kim wan sun"],1],
+["리듬 속의 그 춤을","김완선","리듬",["김완선","kim wan sun"],1],
+["나 홀로 뜰 앞에서","김완선","리듬",["김완선","kim wan sun"],1],
+["언젠가는","이상은","발라드",["이상은","lee sang eun"],1],
+["삶은 여행","이상은","발라드",["이상은","lee sang eun"],1],
+["담다디","이상은","리듬",["이상은","lee sang eun"],1],
+["아침이슬","양희은","발라드",["양희은","yang hee eun"],1],
+["한계령","양희은","발라드",["양희은","yang hee eun"],1],
+["상록수","양희은","발라드",["양희은","yang hee eun"],1],
+["늙은 군인의 노래","양희은","발라드",["양희은","yang hee eun"],1],
+["인연","이선희","발라드",["이선희","lee sun hee"],1],
+["그중에 그대를 만나","이선희","발라드",["이선희","lee sun hee"],1],
+["한바탕 웃음으로","이선희","발라드",["이선희","lee sun hee"],1],
+["추억의 책장을 넘기면","이선희","발라드",["이선희","lee sun hee"],1],
+["사랑의 미로","최진희","발라드",["최진희","choi jin hee"],1],
+["무인도","심수봉","발라드",["심수봉","shim soo bong"],1],
+["그때 그 사람","심수봉","발라드",["심수봉","shim soo bong"],1],
+["사랑밖엔 난 몰라","심수봉","발라드",["심수봉","shim soo bong"],1],
+["백만송이 장미","심수봉","발라드",["심수봉","shim soo bong"],1],
+["아! 대한민국","정수라","발라드",["정수라","jung soo ra"],1],
+["환희","정수라","발라드",["정수라","jung soo ra"],1],
+["제3한강교","혜은이","발라드",["혜은이","hye eun yi"],1],
+["감수광","혜은이","발라드",["혜은이","hye eun yi"],1],
+["봄비","이은하","발라드",["이은하","lee eun ha"],1],
+["아리송해","이은하","발라드",["이은하","lee eun ha"],1],
+["공연히","윤시내","발라드",["윤시내","yoon si nae"],1],
+["열애","윤시내","발라드",["윤시내","yoon si nae"],1],
+["빙글빙글","나미","리듬",["나미","nami"],1],
+["아침의 나라에서","김연자","발라드",["김연자","kim yeon ja"],1],
+["수은등","김연자","발라드",["김연자","kim yeon ja"],1],
+["신사동 그 사람","주현미","발라드",["주현미","joo hyun mi"],1],
+["비 내리는 영동교","주현미","발라드",["주현미","joo hyun mi"],1],
+["애모","김수희","발라드",["김수희","kim soo hee"],1],
+["아버지","인순이","발라드",["인순이","insooni"],1],
+["친구여","인순이","발라드",["인순이","insooni"],1],
+["동백 아가씨","이미자","발라드",["이미자","lee mi ja"],1],
+["섬마을 선생님","이미자","발라드",["이미자","lee mi ja"],1],
+["거짓말이야","김추자","발라드",["김추자","kim chu ja"],1],
+["님은 먼 곳에","김추자","발라드",["김추자","kim chu ja"],1],
+["꽃밭에서","정훈희","발라드",["정훈희","jung hoon hee"],1],
+["안개","정훈희","발라드",["정훈희","jung hoon hee"],1],
+["동숙의 노래","문주란","발라드",["문주란","moon joo ran"],1],
+["편지할게요","박정현","발라드",["박정현","lisa"],1],
+["하하하쏭","자우림","록",["자우림","jaurim"],1],
+["일탈","자우림","록",["자우림","jaurim"],1],
+["10 Minutes","이효리","리듬",["이효리","lee hyori"],1],
+["유고걸","이효리","리듬",["이효리","lee hyori"],1],
+["사랑 안해","백지영","발라드",["백지영","baek ji young"],1],
+["잊지 말아요","백지영","발라드",["백지영","baek ji young"],1],
+["기억상실","거미","발라드",["거미","gummy"],1],
+["친구라도 될 걸 그랬어","거미","발라드",["거미","gummy"],1],
+["12월 32일","별","발라드",["별","byul"],1],
+["혼자가 아닌 나","서영은","발라드",["서영은","seo young eun"],1],
+["I Believe","이수영","발라드",["이수영","lee soo young"],1],
+["비밀번호 486","윤하","발라드",["윤하","younha"],1],
+["이브의 경고","박미경","리듬",["박미경","park mi kyung"],1],
+["와","이정현","리듬",["이정현","lee jung hyun"],1]
 ];
-const TABS=["전체","안 부른 곡","발라드","록","리듬","찜"];
+const TABS=["전체","안 부른 곡","발라드","록","리듬","여자곡","찜"];
 let tab="전체",favs=[],audio=new Audio(),playing=null,timer=null,req=0;
 try{const v=JSON.parse(localStorage.getItem("favs"));if(Array.isArray(v))favs=v}catch(e){}
 const key=s=>s[1]+"|"+s[0];
@@ -507,7 +578,7 @@ function card(s){
  const G={"발라드":"ballad","록":"rock","리듬":"groove"};
  const li=el("li","","row "+G[s[2]]),act=el("div","","act"),info=el("div","","info");
  const t=el("b",s[0],"t cap");t.dataset.text=s[0];
- const who=el("div","","who");who.append(document.createTextNode(s[1]),el("span",s[2],"g"));
+ const who=el("div","","who");who.append(document.createTextNode(s[1]),el("span",s[2],"g"));if(s[4])who.append(el("span","여자 원곡","g f"));
  const main=el("div","","main");main.append(t,who);
  const p=el("button","▶","play");p.setAttribute("aria-label","10초 듣기");
  li.append(p,main,act,info);
@@ -565,7 +636,7 @@ function render(){
  stop();
  document.getElementById("tabs").replaceChildren(...TABS.map(t=>{const b=el("button",t,t===tab?"on":"");b.onclick=()=>{tab=t;render()};return b}));
  progress();
- const rows=SONGS.filter(s=>tab==="전체"||(tab==="안 부른 곡"?!sung.includes(key(s)):false)||(tab==="찜"?favs.includes(key(s)):s[2]===tab));
+ const rows=SONGS.filter(s=>tab==="전체"||(tab==="안 부른 곡"?!sung.includes(key(s)):false)||(tab==="찜"?favs.includes(key(s)):tab==="여자곡"?!!s[4]:s[2]===tab));
  const q=norm(document.getElementById("q").value);
  if(q)rows.splice(0,rows.length,...rows.filter(s=>norm(s[0]).includes(q)||norm(s[1]).includes(q)));
  rows.sort((a,b)=>(sung.includes(key(a))-sung.includes(key(b)))||(rank(a)-rank(b)));

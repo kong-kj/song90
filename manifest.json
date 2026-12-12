@@ -1,6 +1,6 @@
 {
- "name": "90년대 남자노래",
- "short_name": "90노래",
+ "name": "추억의 노래방",
+ "short_name": "추억노래방",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

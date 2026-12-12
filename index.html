@@ -75,7 +75,7 @@ footer{padding:0 16px 48px;color:var(--dim);font-size:12px;line-height:1.6}
 <div class="find"><input id="q" type="search" placeholder="가수나 제목 검색" autocomplete="off"><button id="shuffle">🔀 섞기</button><button id="unshuffle" hidden>원래대로</button></div>
 </div>
 <ul id="list"></ul>
-<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v20</footer>
+<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v21</footer>
 <script>
 // [제목, 가수, 분류, 검색 결과에서 인정할 가수 표기]
 const SONGS=[
@@ -675,7 +675,7 @@ function card(s){
  const G={"발라드":"ballad","록":"rock","리듬":"groove"};
  const li=el("li","","row "+G[s[2]]),act=el("div","","act"),info=el("div","","info");
  const t=el("b",s[0],"t cap");t.dataset.text=s[0];
- const who=el("div","","who");who.append(document.createTextNode(s[1]),el("span",s[2],"g"));if(s[4])who.append(el("span","여자 원곡","g f"));if(plr.has(key(s)))who.append(el("span","사진 속 곡","g f"));
+ const who=el("div","","who");who.append(document.createTextNode(s[1]),el("span",s[2],"g"));if(s[4])who.append(el("span","여자 원곡","g f"));
  const main=el("div","","main");main.append(t,who);
  const p=el("button","▶","play");p.setAttribute("aria-label","10초 듣기");
  li.append(p,main,act,info);

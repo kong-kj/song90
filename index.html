@@ -75,7 +75,7 @@ footer{padding:0 16px 48px;color:var(--dim);font-size:12px;line-height:1.6}
 <div class="find"><input id="q" type="search" placeholder="가수나 제목 검색" autocomplete="off"><button id="shuffle">🔀 섞기</button><button id="unshuffle" hidden>원래대로</button></div>
 </div>
 <ul id="list"></ul>
-<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v36</footer>
+<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v37</footer>
 <script>
 // [제목, 가수, 분류, 검색 결과에서 인정할 가수 표기]
 const SONGS=[
@@ -109,6 +109,7 @@ const SONGS=[
 ["해줄 수 없는 일","박효신","발라드",["박효신","park hyo shin"]],
 ["준비 없는 이별","녹색지대","발라드",["녹색지대","green area"]],
 ["금지된 사랑","김경호","록",["김경호","kim kyung ho"]],
+["나를 슬프게 하는 사람들","김경호","록",["김경호","kim kyung ho"]],
 ["아름다운 구속","김종서","록",["김종서","kim jong seo"]],
 ["Lonely Night","부활","록",["부활","boohwal","buhwal"]],
 ["오늘도 난","이승철","리듬",["이승철","lee seung chul","lee seung cheol"]],
@@ -395,6 +396,7 @@ const SONGS=[
 ["약속","김범수","발라드",["김범수","kim bum soo"]],
 ["바보","박효신","발라드",["박효신","park hyo shin"]],
 ["별","박효신","발라드",["박효신","park hyo shin"]],
+["눈의 꽃","박효신","발라드",["박효신","park hyo shin"]],
 ["타인","SG워너비","발라드",["SG워너비","sg wannabe"]],
 ["살다가","SG워너비","발라드",["SG워너비","sg wannabe"]],
 ["내 사람","SG워너비","발라드",["SG워너비","sg wannabe"]],
@@ -402,6 +404,8 @@ const SONGS=[
 ["점점","브라운 아이즈","발라드",["브라운 아이즈","brown eyes"]],
 ["가지마 가지마","브라운 아이즈","발라드",["브라운 아이즈","brown eyes"]],
 ["With Me","휘성","발라드",["휘성","wheesung"]],
+["안되나요","휘성","발라드",["휘성","wheesung"]],
+["불치병","휘성","발라드",["휘성","wheesung"]],
 ["두 사람","성시경","발라드",["성시경","sung si kyung"]],
 ["희재","성시경","발라드",["성시경","sung si kyung"]],
 ["거리에서","성시경","발라드",["성시경","sung si kyung"]],
@@ -448,19 +452,15 @@ const SONGS=[
 ["언젠가는","이상은","발라드",["이상은","lee sang eun"],1],
 ["삶은 여행","이상은","발라드",["이상은","lee sang eun"],1],
 ["담다디","이상은","리듬",["이상은","lee sang eun"],1],
-["편지할게요","박정현","발라드",["박정현","lisa"],1],
 ["하하하쏭","자우림","록",["자우림","jaurim"],1],
 ["일탈","자우림","록",["자우림","jaurim"],1],
 ["10 Minutes","이효리","리듬",["이효리","lee hyori"],1],
 ["유고걸","이효리","리듬",["이효리","lee hyori"],1],
 ["사랑 안해","백지영","발라드",["백지영","baek ji young"],1],
 ["잊지 말아요","백지영","발라드",["백지영","baek ji young"],1],
-["기억상실","거미","발라드",["거미","gummy"],1],
 ["친구라도 될 걸 그랬어","거미","발라드",["거미","gummy"],1],
 ["12월 32일","별","발라드",["별","byul"],1],
 ["혼자가 아닌 나","서영은","발라드",["서영은","seo young eun"],1],
-["I Believe","이수영","발라드",["이수영","lee soo young"],1],
-["비밀번호 486","윤하","발라드",["윤하","younha"],1],
 ["이브의 경고","박미경","리듬",["박미경","park mi kyung"],1],
 ["와","이정현","리듬",["이정현","lee jung hyun"],1],
 ["발걸음","에메랄드 캐슬","발라드",["에메랄드 캐슬","emerald castle"]],

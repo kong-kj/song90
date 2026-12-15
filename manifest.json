@@ -1,6 +1,6 @@
 {
- "name": "추억의 노래방",
- "short_name": "추억노래방",
+ "name": "추억의 노래방 500곡",
+ "short_name": "노래방500",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

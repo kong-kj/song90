@@ -64,6 +64,10 @@ li.playing .t::after{animation:wipe 10s linear forwards}
 .g.f{color:#ffb3d1}
 .act{grid-area:act;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .act a.btn,.act button{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:none;color:#e6eaff;font-size:13px;text-decoration:none}
+.kpanel{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px;border:1px dashed var(--line);border-radius:12px}
+.kpanel[hidden]{display:none}
+.kg{display:inline-flex;align-items:center;gap:4px;font-size:13px}
+.kval{min-width:2.4em;text-align:center;color:var(--sing)}
 .act button.on{background:var(--groove);border-color:var(--groove);color:var(--ink);font-weight:700}
 .info{grid-area:info;margin-top:8px;color:var(--dim);font-size:13px}
 .info:empty{display:none}
@@ -84,7 +88,7 @@ footer{padding:0 16px 48px;color:var(--dim);font-size:12px;line-height:1.6}
 <div class="find"><input id="q" type="search" placeholder="가수나 제목 검색" autocomplete="off"><button id="shuffle">🔀 섞기</button><button id="unshuffle" hidden>원래대로</button></div>
 </div>
 <ul id="list"></ul>
-<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v39<br><button id="bk">기록 백업·복원</button></footer>
+<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v40<br><button id="bk">기록 백업·복원</button></footer>
 <dialog id="dlg"><b>기록 백업·복원</b>
 <p>백업: 아래 글자를 모두 복사해 메모 앱 등에 보관하세요.<br>복원: 칸을 비우고 보관해 둔 글자를 붙여넣은 뒤 복원을 누르세요.</p>
 <textarea id="bkbox" spellcheck="false"></textarea>
@@ -609,7 +613,7 @@ try{const v=JSON.parse(localStorage.getItem("sung"));if(Array.isArray(v))sung=v.
 function saveSung(){try{localStorage.setItem("sung",JSON.stringify(sung))}catch(e){}}
 let hid=[],kmemo={},today=null;
 try{const v=JSON.parse(localStorage.getItem("hid"));if(Array.isArray(v))hid=v.filter(k=>SONGS.some(s=>key(s)===k))}catch(e){}
-try{const v=JSON.parse(localStorage.getItem("kmemo"));if(v&&typeof v==="object"&&!Array.isArray(v))kmemo=v}catch(e){}
+try{const v=JSON.parse(localStorage.getItem("kmemo"));if(v&&typeof v==="object"&&!Array.isArray(v))for(const k in v){const o=v[k];if(o&&typeof o==="object"&&Number.isFinite(o.m)&&Number.isFinite(o.f))kmemo[k]={m:o.m,f:o.f}}}catch(e){}
 function saveHid(){try{localStorage.setItem("hid",JSON.stringify(hid))}catch(e){}}
 function saveKm(){try{localStorage.setItem("kmemo",JSON.stringify(kmemo))}catch(e){}}
 const live=()=>SONGS.filter(s=>!hid.includes(key(s)));
@@ -722,13 +726,21 @@ function card(s){
   }else render();
  };
  mark();
- const kb=el("button");
- const km=()=>{const v=kmemo[key(s)];kb.textContent=v?"🎼 키 "+v:"🎼 키 메모";kb.classList.toggle("on",!!v)};
- kb.onclick=()=>{const k=key(s);const v=prompt("노래방에서 맞춘 키를 적어 주세요. 예: -2, +1, 원키\n(비우고 확인을 누르면 지워져요)",kmemo[k]||"");if(v===null)return;const t=v.trim().slice(0,10);if(t)kmemo[k]=t;else delete kmemo[k];saveKm();km()};
- km();
+ const fmt=n=>n>0?"+"+n:String(n);
+ const kv=()=>{const o=kmemo[key(s)];return o?{m:o.m,f:o.f}:{m:0,f:0}};
+ const kb=el("button"),kp=el("div","","kpanel");kp.hidden=true;
+ const kl=()=>{const o=kmemo[key(s)];kb.textContent=o?"🎼 남 "+fmt(o.m)+" / 여 "+fmt(o.f):"🎼 키";kb.classList.toggle("on",!!o)};
+ const draw=()=>{
+  const o=kv(),step=(k,d)=>{const n=kv();n[k]=Math.max(-12,Math.min(12,n[k]+d));if(n.m===0&&n.f===0)delete kmemo[key(s)];else kmemo[key(s)]=n;saveKm();kl();draw()};
+  const grp=(lab,k)=>{const g=el("span","","kg"),mi=el("button","−"),pl=el("button","+");mi.onclick=()=>step(k,-1);pl.onclick=()=>step(k,1);mi.setAttribute("aria-label",lab+" 키 내리기");pl.setAttribute("aria-label",lab+" 키 올리기");g.append(el("span",lab),mi,el("b",fmt(o[k]),"kval"),pl);return g};
+  const clr=el("button","지우기");clr.onclick=()=>{delete kmemo[key(s)];saveKm();kl();draw()};
+  kp.replaceChildren(grp("남","m"),grp("여","f"),clr);
+ };
+ kb.onclick=()=>{kp.hidden=!kp.hidden;if(!kp.hidden)draw()};
+ kl();
  const h=el("button",hid.includes(key(s))?"↩ 되돌리기":"🚫 숨김");
  h.onclick=()=>{const k=key(s);hid=hid.includes(k)?hid.filter(x=>x!==k):[...hid,k];if(today===k)today=null;saveHid();render()};
- act.append(y,f,c,kb,h);return li;
+ act.append(y,f,c,kb,h,kp);return li;
 }
 function render(){
  stop();
@@ -770,7 +782,7 @@ document.getElementById("bkrestore").onclick=()=>{
  if(!confirm("지금 기록을 백업 내용으로 바꿀까요?"))return;
  const ok=new Set(SONGS.map(key)),arr=a=>Array.isArray(a)?a.filter(k=>ok.has(k)):[];
  sung=arr(d.sung);favs=arr(d.favs);hid=arr(d.hid);kmemo={};
- if(d.kmemo&&typeof d.kmemo==="object")for(const k in d.kmemo)if(ok.has(k)&&typeof d.kmemo[k]==="string")kmemo[k]=d.kmemo[k].slice(0,10);
+ if(d.kmemo&&typeof d.kmemo==="object")for(const k in d.kmemo){const o=d.kmemo[k],c=n=>Math.max(-12,Math.min(12,Math.round(n)));if(ok.has(k)&&o&&typeof o==="object"&&Number.isFinite(o.m)&&Number.isFinite(o.f))kmemo[k]={m:c(o.m),f:c(o.f)}}
  saveSung();saveHid();saveKm();try{localStorage.setItem("favs",JSON.stringify(favs))}catch(e){}
  today=null;dlg.close();render();
 };

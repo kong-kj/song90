@@ -75,7 +75,7 @@ footer{padding:0 16px 48px;color:var(--dim);font-size:12px;line-height:1.6}
 <div class="find"><input id="q" type="search" placeholder="가수나 제목 검색" autocomplete="off"><button id="shuffle">🔀 섞기</button><button id="unshuffle" hidden>원래대로</button></div>
 </div>
 <ul id="list"></ul>
-<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v32</footer>
+<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v33</footer>
 <script>
 // [제목, 가수, 분류, 검색 결과에서 인정할 가수 표기]
 const SONGS=[
@@ -562,7 +562,18 @@ const SONGS=[
 ["마지막 사랑","박기영","발라드",["박기영","park ki young"]],
 ["Change","조장혁","발라드",["조장혁","jo jang hyuk"]],
 ["다시 내곁에(이별 Part.2)","김원준","발라드",["김원준","kim won jun"]],
-["애송이의 사랑","양파","발라드",["양파","yangpa"],1]
+["애송이의 사랑","양파","발라드",["양파","yangpa"],1],
+["걱정 말아요 그대","이적","발라드",["이적","lee juck"]],
+["그대는 어디에","임재범","록",["임재범","yim jae beum","lim jae bum"]],
+["제발","들국화","록",["들국화","deulgukhwa"]],
+["마리아","김아중","리듬",["김아중","kim ah joong"],1],
+["해야","마그마","록",["마그마","magma"]],
+["총 맞은 것처럼","백지영","발라드",["백지영","baek ji young"],1],
+["거짓말 거짓말 거짓말","이적","발라드",["이적","lee juck"]],
+["이젠 그랬으면 좋겠네","조용필","발라드",["조용필","cho yong pil"]],
+["크게 라디오를 켜고","임재범","록",["임재범","yim jae beum","lim jae bum"]],
+["종로에서","JS","발라드",["JS","js","제이에스"]],
+["못다 핀 꽃 한송이","김수철","록",["김수철","kim soo chul"]]
 ];
 const TABS=["전체","안 부른 곡","발라드","록","리듬","여자곡","찜"];
 let tab="전체",favs=[],audio=new Audio(),playing=null,timer=null,req=0;

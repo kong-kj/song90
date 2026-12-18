@@ -88,7 +88,7 @@ footer{padding:0 16px 48px;color:var(--dim);font-size:12px;line-height:1.6}
 <div class="find"><input id="q" type="search" placeholder="가수나 제목 검색" autocomplete="off"><button id="shuffle">🔀 섞기</button><button id="unshuffle" hidden>원래대로</button></div>
 </div>
 <ul id="list"></ul>
-<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v40<br><button id="bk">기록 백업·복원</button></footer>
+<footer>미리듣기: provided courtesy of iTunes. 앞 10초만 재생하며, 후렴이 아닐 수 있어요.<br>버전 v41<br><button id="bk">기록 백업·복원</button></footer>
 <dialog id="dlg"><b>기록 백업·복원</b>
 <p>백업: 아래 글자를 모두 복사해 메모 앱 등에 보관하세요.<br>복원: 칸을 비우고 보관해 둔 글자를 붙여넣은 뒤 복원을 누르세요.</p>
 <textarea id="bkbox" spellcheck="false"></textarea>
@@ -710,6 +710,7 @@ function card(s){
  };
  const y=el("a","YouTube","btn");
  y.href="https://www.youtube.com/results?search_query="+encodeURIComponent(s[1]+" "+s[0]);y.target="_blank";y.rel="noopener";y.onclick=stop;
+ const nb=el("a","🔢 번호","btn");nb.href="https://www.google.com/search?q="+encodeURIComponent(s[0]+" "+s[1]+" 노래방 번호 TJ 금영");nb.target="_blank";nb.rel="noopener";nb.setAttribute("aria-label","노래방 번호 찾기");
  const f=el("button",favs.includes(key(s))?"★ 찜됨":"☆ 찜");
  f.onclick=()=>{
   const k=key(s);favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];
@@ -740,7 +741,7 @@ function card(s){
  kl();
  const h=el("button",hid.includes(key(s))?"↩ 되돌리기":"🚫 숨김");
  h.onclick=()=>{const k=key(s);hid=hid.includes(k)?hid.filter(x=>x!==k):[...hid,k];if(today===k)today=null;saveHid();render()};
- act.append(y,f,c,kb,h,kp);return li;
+ act.append(nb,y,f,c,kb,h,kp);return li;
 }
 function render(){
  stop();
